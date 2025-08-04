@@ -1,0 +1,323 @@
+/* 
+ * Sticker Customizer CSS
+ * Homepage integration for the premium editor
+ */
+
+.sticker-customizer-container {
+  max-width: 1200px;
+  padding: 0 20px;
+  margin: 50px auto;
+}
+
+.customizer-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.customizer-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.customizer-subtitle {
+  font-size: 16px;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.options-panel {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.editor-panel {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  position: relative;
+  min-height: 500px;
+}
+
+.options-panel h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.product-select,
+.finish-select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  background-color: white;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 20px 0 10px;
+  color: #333;
+}
+
+.shape-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.shape-option {
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.shape-option:hover {
+  border-color: #007bff;
+}
+
+.shape-option.selected {
+  border-color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.shape-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.shape-option label {
+  cursor: pointer;
+  display: block;
+  font-size: 14px;
+  color: #555;
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.material-option {
+  text-align: center;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px 5px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.material-option:hover {
+  border-color: #007bff;
+}
+
+.material-option.selected {
+  border-color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.material-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+}
+
+.material-vinyl {
+  background-color: #3a86ff;
+}
+
+.material-holographic {
+  background: linear-gradient(45deg, #ff006e, #3a86ff, #8338ec, #ffbe0b);
+}
+
+.material-transparent {
+  background-color: transparent;
+  border: 1px dashed #ccc;
+}
+
+.material-glitter {
+  background-color: #8338ec;
+  background-image: radial-gradient(white 5%, transparent 5%);
+  background-size: 10px 10px;
+}
+
+.material-mirror {
+  background: linear-gradient(135deg, #f1f1f1 0%, #ffffff 50%, #f1f1f1 100%);
+  border: 1px solid #ddd;
+}
+
+.material-pixie {
+  background-color: #ffbe0b;
+  background-image: radial-gradient(#ff006e 5%, transparent 5%);
+  background-size: 10px 10px;
+}
+
+.material-label {
+  font-size: 12px;
+  color: #555;
+}
+
+.size-quantity-section {
+  margin-bottom: 20px;
+}
+
+.size-quantity-select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  background-color: white;
+}
+
+.price-display {
+  font-size: 16px;
+  font-weight: 600;
+  color: #007bff;
+  margin-top: 10px;
+  text-align: right;
+}
+
+.continue-button {
+  background-color: #007bff;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  padding: 15px 30px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.continue-button:hover {
+  background-color: #0069d9;
+}
+
+.canvas-container-homepage {
+  width: 100%;
+  height: 450px;
+  position: relative;
+  margin: 0 auto;
+  border: 1px dashed #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.editor-toolbar-mini {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 15px;
+}
+
+.tool-btn-mini {
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #555;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.tool-btn-mini:hover {
+  background-color: #e9ecef;
+}
+
+.tool-btn-mini.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.upload-placeholder-homepage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 80%;
+}
+
+.upload-icon-homepage {
+  font-size: 40px;
+  color: #ccc;
+  margin-bottom: 15px;
+}
+
+.upload-placeholder-homepage p {
+  color: #999;
+  margin-bottom: 15px;
+}
+
+.upload-btn-homepage {
+  background-color: #007bff;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.upload-btn-homepage:hover {
+  background-color: #0069d9;
+}
+
+.drag-over {
+  border-color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+@media (max-width: 992px) {
+  .sticker-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .customizer-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sticker-customizer-container {
+    padding: 0 15px;
+    margin: 40px auto;
+  }
+
+  .customizer-title {
+    font-size: 24px;
+  }
+}

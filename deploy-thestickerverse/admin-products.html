@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Admin - Stickerverse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #030140;
+            font-family: "Inter", sans-serif;
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffd713, #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(12px);
+        }
+        
+        .upload-area {
+            border: 2px dashed rgba(255, 215, 19, 0.4);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: rgba(255, 215, 19, 0.6);
+            background: rgba(255, 215, 19, 0.05);
+        }
+        
+        .upload-area.dragover {
+            border-color: #ffd713;
+            background: rgba(255, 215, 19, 0.1);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ffd713, #ffed4e);
+            color: #030140;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 19, 0.3);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .product-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ffd713;
+        }
+        
+        input, textarea, select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-family: inherit;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .products-table {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 215, 19, 0.2);
+            font-weight: 600;
+        }
+        
+        .product-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        .status {
+            padding: 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        
+        .status.success {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            color: rgb(34, 197, 94);
+        }
+        
+        .status.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: rgb(239, 68, 68);
+        }
+        
+        @media (max-width: 768px) {
+            .product-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-cog"></i> Product Admin</h1>
+            <p>Manage your marketplace products via CSV</p>
+            <a href="marketplace.html" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Marketplace
+            </a>
+        </div>
+
+        <!-- CSV Upload Section -->
+        <div class="card">
+            <h2><i class="fas fa-upload"></i> Upload Products CSV</h2>
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-cloud-upload-alt fa-3x" style="color: #ffd713; margin-bottom: 16px;"></i>
+                <h3>Drop your CSV file here or click to browse</h3>
+                <p>Accepted format: CSV with headers matching the template</p>
+                <input type="file" id="csvFile" accept=".csv" style="display: none;">
+            </div>
+            <div class="actions" style="margin-top: 16px;">
+                <button class="btn" onclick="document.getElementById('csvFile').click()">
+                    Choose File
+                </button>
+                <button class="btn btn-secondary" onclick="downloadTemplate()">
+                    Download Template
+                </button>
+                <button class="btn btn-secondary" onclick="downloadCurrentCSV()">
+                    Download Current CSV
+                </button>
+            </div>
+            <div id="uploadStatus"></div>
+        </div>
+
+        <!-- Add New Product Section -->
+        <div class="card">
+            <h2><i class="fas fa-plus"></i> Add New Product</h2>
+            <form id="productForm" class="product-form">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" placeholder="Custom Vinyl Stickers..." required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price ($)</label>
+                    <input type="number" id="productPrice" step="0.01" placeholder="12.99" required>
+                </div>
+                <div class="form-group">
+                    <label for="productRating">Rating (1-5)</label>
+                    <input type="number" id="productRating" min="1" max="5" step="0.1" placeholder="4.8" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="vinyl">Vinyl</option>
+                        <option value="holographic">Holographic</option>
+                        <option value="chrome">Chrome</option>
+                        <option value="glitter">Glitter</option>
+                        <option value="clear">Clear</option>
+                        <option value="sheets">Sticker Sheets</option>
+                        <option value="kiss-cut">Kiss Cut</option>
+                        <option value="die-cut">Die Cut</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="matte">Matte</option>
+                        <option value="wall-decals">Wall Decals</option>
+                        <option value="business">Business</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="gradientFrom">Gradient From</label>
+                    <input type="text" id="gradientFrom" placeholder="purple-600/20" required>
+                </div>
+                <div class="form-group">
+                    <label for="gradientTo">Gradient To</label>
+                    <input type="text" id="gradientTo" placeholder="blue-600/20" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="productImage">Image URL</label>
+                    <input type="url" id="productImage" placeholder="https://images.unsplash.com/..." required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="3" placeholder="Brief description of the product..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productUrl">Product URL</label>
+                    <input type="text" id="productUrl" placeholder="products/vinyl-stickers" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn" style="margin-top: 24px;">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Current Products Section -->
+        <div class="card">
+            <h2><i class="fas fa-list"></i> Current Products</h2>
+            <div class="products-table" id="productsTable">
+                <p>Loading products...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class ProductAdmin {
+            constructor() {
+                this.products = [];
+                this.csvUrl = 'products.csv';
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.loadProducts();
+            }
+
+            setupEventListeners() {
+                // File upload
+                const fileInput = document.getElementById('csvFile');
+                const uploadArea = document.getElementById('uploadArea');
+
+                fileInput.addEventListener('change', (e) => this.handleFileUpload(e));
+                
+                // Drag and drop
+                uploadArea.addEventListener('click', () => fileInput.click());
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('dragover');
+                });
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('dragover');
+                });
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('dragover');
+                    const files = Array.from(e.dataTransfer.files);
+                    if (files.length > 0 && files[0].type === 'text/csv') {
+                        this.processCSVFile(files[0]);
+                    }
+                });
+
+                // Form submission
+                document.getElementById('productForm').addEventListener('submit', (e) => this.addProduct(e));
+            }
+
+            async loadProducts() {
+                try {
+                    const response = await fetch(this.csvUrl);
+                    const csvText = await response.text();
+                    this.products = this.parseCSV(csvText);
+                    this.renderProductsTable();
+                } catch (error) {
+                    console.error('Error loading products:', error);
+                    document.getElementById('productsTable').innerHTML = '<p style="color: #ef4444;">Error loading products</p>';
+                }
+            }
+
+            parseCSV(csvText) {
+                const lines = csvText.trim().split('\n');
+                const headers = this.parseCSVLine(lines[0]);
+                const products = [];
+
+                for (let i = 1; i < lines.length; i++) {
+                    const values = this.parseCSVLine(lines[i]);
+                    if (values.length === headers.length) {
+                        const product = {};
+                        headers.forEach((header, index) => {
+                            product[header] = values[index];
+                        });
+                        products.push(product);
+                    }
+                }
+                return products;
+            }
+
+            parseCSVLine(line) {
+                const result = [];
+                let current = '';
+                let inQuotes = false;
+                
+                for (let i = 0; i < line.length; i++) {
+                    const char = line[i];
+                    
+                    if (char === '"') {
+                        inQuotes = !inQuotes;
+                    } else if (char === ',' && !inQuotes) {
+                        result.push(current.trim());
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+                
+                result.push(current.trim());
+                return result;
+            }
+
+            renderProductsTable() {
+                const container = document.getElementById('productsTable');
+                
+                if (this.products.length === 0) {
+                    container.innerHTML = '<p>No products found. Upload a CSV or add products manually.</p>';
+                    return;
+                }
+
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Rating</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                this.products.forEach((product, index) => {
+                    html += `
+                        <tr>
+                            <td><img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.src='https://via.placeholder.com/50'"></td>
+                            <td>${product.name.length > 50 ? product.name.substring(0, 50) + '...' : product.name}</td>
+                            <td>$${product.price}</td>
+                            <td>${product.rating} ⭐</td>
+                            <td>${product.category}</td>
+                            <td class="actions">
+                                <button class="btn btn-small btn-secondary" onclick="productAdmin.editProduct(${index})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-small" style="background: #ef4444;" onclick="productAdmin.deleteProduct(${index})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += '</tbody></table>';
+                container.innerHTML = html;
+            }
+
+            handleFileUpload(event) {
+                const file = event.target.files[0];
+                if (file && file.type === 'text/csv') {
+                    this.processCSVFile(file);
+                }
+            }
+
+            processCSVFile(file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const csvText = e.target.result;
+                        this.products = this.parseCSV(csvText);
+                        this.renderProductsTable();
+                        this.saveCSV();
+                        this.showStatus('CSV uploaded successfully!', 'success');
+                    } catch (error) {
+                        this.showStatus('Error processing CSV file: ' + error.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            addProduct(event) {
+                event.preventDefault();
+                
+                const product = {
+                    name: document.getElementById('productName').value,
+                    price: parseFloat(document.getElementById('productPrice').value),
+                    rating: parseFloat(document.getElementById('productRating').value),
+                    image: document.getElementById('productImage').value,
+                    category: document.getElementById('productCategory').value,
+                    description: document.getElementById('productDescription').value,
+                    gradient_from: document.getElementById('gradientFrom').value,
+                    gradient_to: document.getElementById('gradientTo').value,
+                    product_url: document.getElementById('productUrl').value
+                };
+
+                this.products.push(product);
+                this.renderProductsTable();
+                this.saveCSV();
+                this.showStatus('Product added successfully!', 'success');
+                
+                // Reset form
+                document.getElementById('productForm').reset();
+            }
+
+            deleteProduct(index) {
+                if (confirm('Are you sure you want to delete this product?')) {
+                    this.products.splice(index, 1);
+                    this.renderProductsTable();
+                    this.saveCSV();
+                    this.showStatus('Product deleted successfully!', 'success');
+                }
+            }
+
+            editProduct(index) {
+                const product = this.products[index];
+                
+                // Fill form with product data
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productRating').value = product.rating;
+                document.getElementById('productImage').value = product.image;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productDescription').value = product.description;
+                document.getElementById('gradientFrom').value = product.gradient_from;
+                document.getElementById('gradientTo').value = product.gradient_to;
+                document.getElementById('productUrl').value = product.product_url;
+                
+                // Remove the product so it can be re-added
+                this.products.splice(index, 1);
+                this.renderProductsTable();
+                
+                this.showStatus('Product loaded for editing. Make changes and click Add Product.', 'success');
+            }
+
+            saveCSV() {
+                // This would typically save to server - for demo, we'll show how to download
+                console.log('Products updated:', this.products);
+            }
+
+            generateCSV() {
+                if (this.products.length === 0) return '';
+                
+                const headers = Object.keys(this.products[0]);
+                const csvContent = [
+                    headers.join(','),
+                    ...this.products.map(product => 
+                        headers.map(header => `"${product[header] || ''}"`).join(',')
+                    )
+                ].join('\n');
+                
+                return csvContent;
+            }
+
+            showStatus(message, type) {
+                const status = document.getElementById('uploadStatus');
+                status.innerHTML = `<div class="status ${type}"><i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i> ${message}</div>`;
+                
+                setTimeout(() => {
+                    status.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Global functions
+        function downloadTemplate() {
+            const template = `name,price,rating,image,category,description,gradient_from,gradient_to,product_url
+"Sample Product Name",12.99,4.8,"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&h=200&fit=crop&crop=center","vinyl","Sample description","purple-600/20","blue-600/20","products/sample"`;
+            
+            const blob = new Blob([template], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'products-template.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function downloadCurrentCSV() {
+            const csvContent = productAdmin.generateCSV();
+            if (!csvContent) {
+                alert('No products to download');
+                return;
+            }
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'products.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Initialize the admin
+        const productAdmin = new ProductAdmin();
+    </script>
+</body>
+</html> 

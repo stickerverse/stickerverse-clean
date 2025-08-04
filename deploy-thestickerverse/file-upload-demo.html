@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StickerShuttle File Upload Component Demo</title>
+    <link rel="stylesheet" href="css/premium-editor.css" />
+    <style>
+      :root {
+        --dark: #333;
+        --medium: #666;
+        --light: #999;
+        --primary: #3b82f6;
+        --primary-dark: #2563eb;
+        --primary-light: #93c5fd;
+        --primary-bg: rgba(59, 130, 246, 0.1);
+        --border: #e5e7eb;
+        --border-light: #f3f4f6;
+        --radius: 8px;
+        --radius-sm: 4px;
+        --transition: all 0.2s ease;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --lightest: #f9fafb;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        background-color: #111;
+        color: #fff;
+        padding: 2rem;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .demo-section {
+        background-color: #1a1a1a;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        margin-bottom: 4rem;
+      }
+
+      .demo-header {
+        background-color: #222;
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .demo-header h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #fff;
+      }
+
+      .demo-content {
+        padding: 2rem;
+      }
+
+      .integration-guide {
+        background-color: #1a1a1a;
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: 2rem;
+      }
+
+      .integration-guide h2 {
+        margin-top: 0;
+        color: #fff;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 0.5rem;
+      }
+
+      .code-block {
+        background-color: #0d1117;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        overflow-x: auto;
+      }
+
+      .code-block pre {
+        margin: 0;
+        color: #e6edf3;
+        font-family: monospace;
+        font-size: 0.9rem;
+      }
+
+      .step {
+        margin-bottom: 2rem;
+      }
+
+      .step h3 {
+        color: #3b82f6;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .step p {
+        margin-top: 0;
+        color: rgba(255, 255, 255, 0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>StickerShuttle File Upload Component</h1>
+        <p>
+          A modern, responsive file upload component with drag & drop
+          functionality
+        </p>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-header">
+          <h2>Component Demo</h2>
+        </div>
+        <div class="demo-content">
+          <div class="file-upload-component" id="demoUploader">
+            <!-- File upload component will be rendered here by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <div class="integration-guide">
+        <h2>Integration Guide</h2>
+
+        <div class="step">
+          <h3>Step 1: Add CSS</h3>
+          <p>Make sure the premium-editor.css file is included in your page.</p>
+          <div class="code-block">
+            <pre>
+&lt;link rel="stylesheet" href="css/premium-editor.css"&gt;</pre
+            >
+          </div>
+        </div>
+
+        <div class="step">
+          <h3>Step 2: Add JavaScript</h3>
+          <p>
+            Include the file-upload-component.js script at the end of your page.
+          </p>
+          <div class="code-block">
+            <pre>
+&lt;script src="js/file-upload-component.js"&gt;&lt;/script&gt;</pre
+            >
+          </div>
+        </div>
+
+        <div class="step">
+          <h3>Step 3: Add HTML</h3>
+          <p>
+            Add the container element where you want the file upload component
+            to appear.
+          </p>
+          <div class="code-block">
+            <pre>
+&lt;div class="file-upload-component" id="stickerUploader"&gt;
+  &lt;!-- File upload component will be rendered here by JavaScript --&gt;
+&lt;/div&gt;</pre
+            >
+          </div>
+        </div>
+
+        <div class="step">
+          <h3>Step 4: Initialize with Custom Options (Optional)</h3>
+          <p>
+            You can customize the component by initializing it with your own
+            options.
+          </p>
+          <div class="code-block">
+            <pre>
+&lt;script&gt;
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize with custom options
+    new FileUploadComponent('#stickerUploader', {
+      maxFiles: 10,
+      maxFileSize: 20 * 1024 * 1024, // 20MB
+      acceptedFileTypes: ['image/jpeg', 'image/png', 'image/gif', 'application/pdf'],
+      uploadUrl: '/your-upload-endpoint',
+      onFileUploaded: function(file) {
+        console.log('File uploaded:', file.name);
+        // Add your custom code here
+      }
+    });
+  });
+&lt;/script&gt;</pre
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/file-upload-component.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Initialize the demo uploader
+        new FileUploadComponent("#demoUploader", {
+          // Demo options
+          onFileUploaded: function (file) {
+            console.log("Demo file uploaded:", file.name);
+          },
+        });
+      });
+    </script>
+  </body>
+</html>
